@@ -1,0 +1,9 @@
+FS150 SITL
+
+Original simulation wrappers and integration code copyright 2026 XGC Team
+contributors. LICENSE applies only to those original portions.
+
+The Iris mesh and both propellers under models/fs150/meshes are unmodified
+PX4 Gazebo Classic assets. The Iris SDF is adapted for the FS150 simulation.
+https://github.com/PX4/PX4-SITL_gazebo-classic/tree/9a5f62692222d009ee81aadb561b00f0b4e90886/models/iris
+The upstream package declares BSD. See LICENSES/PX4-BSD.txt.
