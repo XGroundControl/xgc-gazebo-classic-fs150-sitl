@@ -1,0 +1,58 @@
+apt:
+  depends:
+  - ros-noetic-xgc-simple-lidar (>= 1.4.1-4)
+  - python3
+  - libgazebo11
+  - libsdformat9
+  - ros-noetic-gazebo-plugins
+  - ros-noetic-xgc-fs150-description (>= 0.1.0-11)
+  - ros-noetic-roslaunch
+  - ros-noetic-xacro
+  - ros-noetic-mavros
+  - ros-noetic-xgc-gazebo-sim-px4-1-12 (>= 1.12.3-16)
+  distribution: focal
+  install:
+  - ros-noetic-xgc-gazebo-sim-fs150-sitl
+  packages:
+  - ros-noetic-xgc-gazebo-sim-fs150-sitl
+id: xgc-gazebo-classic-fs150-sitl
+kind: ros1-apt
+name: FS150 SITL
+ownership:
+  paths:
+  - /opt/ros/noetic/share/gazebo_sim_fs150_sitl
+  - /opt/ros/noetic/lib/gazebo_sim_fs150_sitl
+  - /opt/ros/noetic/lib/libxgc2_fs150_rotor_visual.so
+  - /usr/share/xgc2/process-definitions/mavros-px4-sitl.json
+  - /usr/share/xgc2/process-definitions/px4-sitl-fs150.json
+release:
+  apt_versions:
+    focal: 1.1.0-36
+  dependency_policy:
+    xgc-gazebo-classic-scenes: verify
+    xgc-px4-sitl-112: verify
+    xgc-ros-noetic-fs150-description: verify
+  ci_workflow: ci.yml
+  workflow: release.yml
+  ref: main
+  repository: XGroundControl/xgc-gazebo-classic-fs150-sitl
+  requires:
+  - xgc-gazebo-classic-scenes
+ros:
+  distro: noetic
+  packages:
+  - gazebo_sim_fs150_sitl
+schema: xgc2.product.v1
+summary: FS150 PX4 1.12 iris SITL wrapper with package-owned Gazebo meshes and RViz URDF.
+usage:
+  install: 'sudo apt update
+
+    sudo apt install ros-noetic-xgc-gazebo-sim-fs150-sitl
+
+    '
+  smoke_test: 'roslaunch --files gazebo_sim_fs150_sitl fs150.launch gui:=false
+
+    roslaunch --files gazebo_sim_fs150_sitl fs150_robot_description.launch
+
+    '
+version: 1.1.0-36

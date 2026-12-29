@@ -1,0 +1,49 @@
+{
+  "schema": "xgc.interfaces.v1",
+  "owner": "xgc-gazebo-classic-fs150-sitl",
+  "provides": [],
+  "consumes": [
+    {
+      "id": "robot.fs150.noetic",
+      "major": 1,
+      "owner": "xgc-ros-noetic-fs150-description",
+      "minimum": "ros-noetic-xgc-fs150-description",
+      "phases": [
+        "runtime"
+      ],
+      "surface": "resource",
+      "install": "required",
+      "release": "verify",
+      "callsite": "scripts/render_fs150_indoor_sdf.py",
+      "test": "test/test_visual_assets.py"
+    },
+    {
+      "id": "px4-sitl.iris-112",
+      "major": 1,
+      "owner": "xgc-px4-sitl-112",
+      "minimum": "ros-noetic-xgc-gazebo-sim-px4-1-12",
+      "phases": [
+        "runtime"
+      ],
+      "surface": "resource",
+      "install": "required",
+      "release": "verify",
+      "callsite": "launch/fs150.launch",
+      "test": ".xgc2/scripts/check_installed_packages.sh"
+    },
+    {
+      "id": "gazebo.lidar",
+      "major": 1,
+      "owner": "xgc-gazebo-classic-scenes",
+      "minimum": "ros-noetic-xgc-simple-lidar",
+      "phases": [
+        "runtime"
+      ],
+      "surface": "resource",
+      "install": "required",
+      "release": "verify",
+      "callsite": "launch/fs150.launch",
+      "test": ".xgc2/scripts/check_installed_packages.sh"
+    }
+  ]
+}
