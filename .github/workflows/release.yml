@@ -62,7 +62,7 @@ jobs:
             --ci-workflow "$GITHUB_WORKFLOW" --ci-workflow-ref "$GITHUB_WORKFLOW_REF"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: xgc2-gazebo-sim-fs150-sitl-release-debs-${{ matrix.arch }}
+          name: xgc-gazebo-classic-fs150-sitl-release-debs-${{ matrix.arch }}
           path: |
             debs/*.deb
             .ci/build-manifests/*.json
